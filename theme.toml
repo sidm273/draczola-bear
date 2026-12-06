@@ -1,9 +1,9 @@
 name = "Draczola Bear"
 description = "Bear enters the darkness"
 license = "MIT"
-homepage = "https://github.com/siddhantladdha/draczola-bear"
+homepage = "https://github.com/sidm273/draczola-bear"
 # The minimum version of Zola required
-min_version = "0.22.0"
+min_version = "0.23.6"
 # An optional live demo URL
 demo = "https://sid555.com/draczola-bear/"
 
@@ -25,13 +25,14 @@ translations = [
 # hide made with line.
 hide_made_with_line = false
 show_copyright_in_footer = true
+
 [extra.table_of_contents]
 show = true
 max_level = 3
 visible_on_load = false
 
 [author]
-name = "Siddhant Laddha"
+name = "Sid L"
 homepage = "https://sid555.com"
 
 [original]

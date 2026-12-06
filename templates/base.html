@@ -2,13 +2,13 @@
 <html lang="{{ lang | default(value="en-US" ) }}">
 <head>
   {%- if config.webserver_sends_csp_headers %}
-  {%- include "security_tags.html" ignore missing %}
+  {%- include "security_tags.html" %}
   {%- endif %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  {% include "favicon.html" ignore missing -%}
+  {% include "favicon.html" -%}
   <title>{%- block title %}{{ config.title }}{%- endblock %}</title>
-  {% include "seo_tags.html" ignore missing -%}
+  {% include "seo_tags.html" -%}
   <meta name="referrer" content="strict-origin-when-cross-origin">
   {%- if config.generate_feeds %}
   {% block rss -%}
@@ -26,12 +26,12 @@
   <link id="giallo-dark" rel="stylesheet" href="{{ get_url( path="/giallo-dark.css", trailing_slash=false) | safe }}" />
   {% endif %}
   <link rel="stylesheet" href="{{ get_url( path="css/style.css", trailing_slash=false) | safe }}" />
-  {%- include "custom_head.html" ignore missing %}
+  {%- include "custom_head.html" %}
 </head>
 <body>
-  {% include "header.html" ignore missing %}
+  {% include "header.html" %}
   {%- block main -%}{%- endblock -%}
-  {%- include "footer.html" ignore missing -%}
-  {%- include "custom_body.html" ignore missing -%}
+  {%- include "footer.html" -%}
+  {%- include "custom_body.html" -%}
 </body>
 </html>

@@ -9,8 +9,8 @@ name: Deploy Zola site to Pages
 # Poorly written..
 env:
     PKG_NAME: "zola"
-    PKG_VERSION: "v0.22.1"
-    PKG_SHA256: 227df99b664421240a8ba77747067c51259b08159125d5603763b3b173b9a881
+    PKG_VERSION: "v0.23.6"
+    PKG_SHA256: 7d77a4220a4f699cba2fc0e0c7859f780e887e269159ad4fab90e11ea16c906f
     PKG_BASE_URL: "https://github.com/getzola/zola/releases/download/"
     PLATFORM: "x86_64-unknown-linux-musl"
 
@@ -53,17 +53,17 @@ jobs:
           && echo "${{ env.PKG_SHA256 }}  ${{ runner.temp }}/${{ env.PKG_NAME }}.tar.gz" | sha256sum --check \
           && tar --directory=/usr/local/bin -xzvf ${{ runner.temp }}/${{ env.PKG_NAME }}.tar.gz zola
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           submodules: recursive
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
       - name: Build with Zola
         run: |
             zola build
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: ./public
 
@@ -77,4 +77,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
